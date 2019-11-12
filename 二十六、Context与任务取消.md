@@ -4,3 +4,46 @@
  * ctx, cancel := context.WithCancel(context.Background())
 * 当前 Context 被取消时，基于他的子 context 都会被取消
 * 接收取消通知 <-ctx.Done()
+
+```go
+func isCancelled(ctx context.Context) bool {
+	select {
+	case <-ctx.Done():
+		return true
+	default:
+		return false
+	}
+}
+
+func TestCancel(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	for i := 0; i < 5; i++ {
+		go func(i int, ctx context.Context) {
+			for {
+				if isCancelled(ctx) {
+					break
+				}
+				time.Sleep(time.Millisecond * 5)
+			}
+			fmt.Println(i, "Cancelled")
+
+		}(i, ctx)
+	}
+	cancel()
+	time.Sleep(time.Second * 1)
+}
+
+```
+输出
+```shell
+=== RUN   TestCancel
+1 Cancelled
+0 Cancelled
+4 Cancelled
+3 Cancelled
+2 Cancelled
+--- PASS: TestCancel (1.00s)
+PASS
+
+Process finished with exit code 0
+```
