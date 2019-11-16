@@ -26,6 +26,7 @@ func main(){
 ## 退出返回值
 * Go中main函数不支持任何返回值
 * 通过os.Exit来返回状态 需要import "os"
+
 ```go
 package hello
 
@@ -40,9 +41,11 @@ func main() {
 	os.Exit(-1)
 }
 ```
+
 执行结果：
+
 ```shell
-$ go run hello_world.go                
+go run hello_world.go                
 Hello World
 exit status 255
 
@@ -53,6 +56,7 @@ exit status 255
 * 在程序中直接通过 os.Args 获取命令行参数
 
 示例代码
+
 ```go
 package main
 
@@ -66,13 +70,17 @@ func main() {
 	fmt.Println("Hello World")
 }
 ```
+
 输出结果
+
 ```shell
 $ go run hello_world.go zhang
 [/var/folders/zg/0_xcqssx6pj7g8p96ppl66ww0000gn/T/go-build244907203/b001/exe/hello_world zhang]
 Hello World
 ```
+
 改进后的代码：
+
 ```go
 package main
 
@@ -89,7 +97,9 @@ func main() {
 	}
 }
 ```
+
 输出结果
+
 ```shell
 $ go run hello_world.go zhang
 Hello World zhang
