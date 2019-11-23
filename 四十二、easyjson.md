@@ -9,6 +9,8 @@ go get -u github.com.mailru/easyjson/...
 ### 使用
 easyjson -all <结构体>.go
 
+测试代码 https://github.com/wenjianzhang/golearning/tree/master/src/ch42/easyjson
+
 ```shell
 goos: darwin
 goarch: amd64
