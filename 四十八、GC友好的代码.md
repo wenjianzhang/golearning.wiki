@@ -41,15 +41,15 @@ gc 4 @0.063s 1%: 0.023+0.78+0.003 ms clock, 0.092+0.060/0.69/0.66+0.013 ms cpu, 
 
 ```
 it is:
-	gc # @#s #%: #+#+# ms clock, #+#/#/#+# ms cpu, #->#-># MB, # MB goal, # P
+gc # @#s #%: #+#+# ms clock, #+#/#/#+# ms cpu, #->#-># MB, # MB goal, # P
 where the fields are as follows:
-	gc #        the GC number, incremented at each GC
-	@#s         time in seconds since program start
-	#%          percentage of time spent in GC since program start
-	#+...+#     wall-clock/CPU times for the phases of the GC
-	#->#-># MB  heap size at GC start, at GC end, and live heap
-	# MB goal   goal heap size
-	# P         number of processors used
+gc #        the GC number, incremented at each GC
+@#s         time in seconds since program start
+#%          percentage of time spent in GC since program start
+#+...+#     wall-clock/CPU times for the phases of the GC
+#->#-># MB  heap size at GC start, at GC end, and live heap
+# MB goal   goal heap size
+# P         number of processors used
 ```
 有了以上工具我们也可以通过gctrace来简单的分析一下两个方法的差别；
 ```shell
