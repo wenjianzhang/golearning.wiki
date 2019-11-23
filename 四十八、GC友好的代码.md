@@ -38,6 +38,8 @@ gc 3 @0.042s 1%: 0.036+0.31+0.006 ms clock, 0.14+0.16/0.20/0.56+0.024 ms cpu, 4-
 gc 4 @0.063s 1%: 0.023+0.78+0.003 ms clock, 0.092+0.060/0.69/0.66+0.013 ms cpu, 4->4->0 MB, 5 MB goal, 4 P
 
 ```
+
+```
 it is:
 	gc # @#s #%: #+#+# ms clock, #+#/#/#+# ms cpu, #->#-># MB, # MB goal, # P
 where the fields are as follows:
@@ -48,7 +50,7 @@ where the fields are as follows:
 	#->#-># MB  heap size at GC start, at GC end, and live heap
 	# MB goal   goal heap size
 	# P         number of processors used
-
+```
 有了以上工具我们也可以通过gctrace来简单的分析一下两个方法的差别；
 ```shell
 GODEBUG=gctrace=1 go test -bench=BenchmarkPassingArrayWithValue
